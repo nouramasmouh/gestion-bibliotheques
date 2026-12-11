@@ -1,0 +1,251 @@
+:root {
+    --topbar: #191629;
+    --surface: #ffffff;
+    --page: #f5f4fa;
+    --text: #211d32;
+    --accent: #5b39c6;
+    --accent-dark: #4627a7;
+    --accent-soft: #f0eaff;
+    --line: #e5e1ef;
+    --table-border: #c7bed9;
+    --danger: #a32644;
+    --danger-soft: #fff0f3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.topbar {
+    background: var(--topbar);
+}
+
+.topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: 0.85rem clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.brand {
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.topbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.topbar nav a {
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    color: #d8d1eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.topbar nav a:hover {
+    background: #2e2744;
+    color: white;
+}
+
+.topbar nav a[aria-current] {
+    background: #443075;
+    color: white;
+}
+
+main {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+h1 {
+    margin: 0 0 1.4rem;
+    font-size: clamp(1.75rem, 4vw, 2.65rem);
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+.btn-retour {
+    border-color: #ccbee9;
+    background: var(--surface);
+    color: var(--accent-dark);
+}
+
+.btn-edit {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+}
+
+.btn-retour:hover,
+.btn-edit:hover {
+    background: #e7dcff;
+}
+
+.btn-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: #fbdde5;
+}
+
+.table-wrapper {
+    margin-top: 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--table-border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+table {
+    width: 100%;
+    min-width: 520px;
+    border-spacing: 0;
+}
+
+th,
+td {
+    padding: 0.95rem 1rem;
+    text-align: left;
+}
+
+th {
+    border-bottom: 1px solid var(--table-border);
+    background: #eeebf7;
+    color: #4b4164;
+    font-size: 0.85rem;
+}
+
+tr > * + * {
+    border-inline-start: 1px solid var(--table-border);
+}
+
+tbody tr + tr td {
+    border-top: 1px solid var(--table-border);
+}
+
+tbody tr:hover {
+    background: #faf8ff;
+}
+
+td .actions {
+    flex-wrap: nowrap;
+}
+
+td .btn {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+}
+
+.form-card {
+    max-width: 680px;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.field {
+    margin-bottom: 1.15rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 650;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #c9c2da;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.field-error {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--danger);
+}
+
+.message {
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+}
+
+.message[role="status"] {
+    background: #e9f6ef;
+    color: #21593b;
+}
+
+.message[role="alert"] {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+:focus-visible {
+    outline: 2px solid #8561e3;
+    outline-offset: 3px;
+}
