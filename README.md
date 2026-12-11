@@ -1,58 +1,74 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestion des bibliothèques et des exemplaires
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web réalisée avec Laravel pour gérer des bibliothèques et leurs exemplaires. Chaque exemplaire est identifié par un code-barres unique et rattaché à une bibliothèque.
 
-## About Laravel
+## Fonctionnalités
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Ajouter, consulter, modifier et supprimer des bibliothèques.
+- Ajouter, consulter, modifier et supprimer des exemplaires.
+- Consulter l’état d’un exemplaire et sa bibliothèque.
+- Vérifier l’unicité du nom des bibliothèques et du code-barres des exemplaires.
+- Empêcher la suppression d’une bibliothèque qui contient encore des exemplaires.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technologies
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP et Laravel
+- Blade, HTML et CSS
+- MySQL ou MariaDB avec XAMPP
 
-## Learning Laravel
+## Base de données
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Table | Champs |
+| --- | --- |
+| `bibliotheques` | `id`, `Nom`, `description` |
+| `exemplaires` | `id`, `CodeBarre`, `Etat`, `bibliotheque_id` |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Une bibliothèque peut contenir zéro, un ou plusieurs exemplaires. Chaque exemplaire appartient à une seule bibliothèque, via la clé étrangère `bibliotheque_id`.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+La contrainte `ON DELETE RESTRICT` empêche la suppression d’une bibliothèque tant que des exemplaires lui sont rattachés.
 
-## Agentic Development
+## Installation sous Windows
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Il faut disposer de PHP, de Composer et d’un serveur MySQL ou MariaDB. Les commandes ci-dessous s’exécutent dans PowerShell, depuis le dossier du projet.
 
-```bash
-composer require laravel/boost --dev
+### 1. Installer les dépendances
 
-php artisan boost:install
+```powershell
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Préparer la configuration locale
 
-## Contributing
+Pour une première installation, créer le fichier `.env`, puis générer la clé de l’application.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+Démarrer MySQL dans XAMPP et créer une base nommée `gestion_bibliotheques`. Configurer ensuite la connexion dans `.env` avec les paramètres locaux. Voici un exemple pour XAMPP avec l’utilisateur `root` sans mot de passe.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=gestion_bibliotheques
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Security Vulnerabilities
+### 3. Créer les tables et démarrer l’application
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+php artisan migrate
+php artisan serve
+```
 
-## License
+Ouvrir [http://127.0.0.1:8000](http://127.0.0.1:8000) pour accéder à la liste des bibliothèques.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Exemple d’utilisation
+
+1. Ajouter une bibliothèque nommée `Bibliothèque Al Amal`.
+2. Ajouter un exemplaire `EX-001` dans cette bibliothèque avec l’état `Bon état`.
+3. Modifier son état en `Abîmé` en conservant son code-barres.
+4. Essayer de supprimer la bibliothèque. L’application affiche un message indiquant qu’elle contient encore un exemplaire.
